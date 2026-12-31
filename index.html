@@ -26,6 +26,8 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Kezić Vizuali",
+  "legalName": "KEZIĆ VIZUALI j.d.o.o. za usluge i dizajn",
+  "taxID": "84209562230",
   "description": "Kreativni studio za vizualne komunikacije, web dizajn i fotografiju. Izrada ultra-brzih web stranica bez mjesečnih troškova hostinga.",
   "url": "https://kezicvizuali.com",
   "telephone": "+385976002753",
@@ -36,6 +38,7 @@
   },
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Slavka Kolara 7",
     "addressLocality": "Velika Gorica",
     "addressRegion": "Zagrebačka županija",
     "postalCode": "10410",
@@ -76,7 +79,7 @@
           "description": "Profesionalna izrada web stranica bez mjesečnih troškova hostinga"
         },
         "price": "290",
-        "priceValidUntil": "2026-12-20",
+        "priceValidUntil": "2027-01-24",
         "priceCurrency": "EUR"
       },
       {
@@ -694,7 +697,100 @@ section { padding: 8rem 5%; position: relative; z-index: 2; }
 }
 
 
-/* ── ODBROJAVANJE (predblagdanska akcija) ── */
+/* ── SIJEČANJSKA AKCIJA: BANER ── */
+.jb { margin: 0 5%; position: relative; z-index: 2; }
+.jb-inner { position: relative; overflow: hidden; isolation: isolate; padding: 1px; background: rgba(201,168,76,0.22); }
+.jb-inner::before {
+  content: ''; position: absolute; z-index: 0; left: 50%; top: 50%;
+  width: 230%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 245deg, rgba(232,201,106,0.9) 330deg, transparent 360deg);
+  animation: jb-spin 9s linear infinite;
+}
+.jb-surface {
+  position: relative; z-index: 1; overflow: hidden;
+  background:
+    radial-gradient(110% 120% at 0% 0%, rgba(201,168,76,0.17) 0%, transparent 55%),
+    radial-gradient(70% 90% at 100% 100%, rgba(201,168,76,0.09) 0%, transparent 60%),
+    linear-gradient(135deg, #0b0b09 0%, #11110d 100%);
+}
+.jb-surface::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(80% 100% at 20% 30%, #000 0%, transparent 80%);
+          mask-image: radial-gradient(80% 100% at 20% 30%, #000 0%, transparent 80%);
+}
+.jb-ticker { position: relative; z-index: 2; overflow: hidden; background: var(--gold); color: #080807; }
+.jb-ticker-track { display: flex; width: max-content; animation: jb-marquee 38s linear infinite; }
+.jb-ticker span { font-family: var(--sans); font-size: 0.68rem; font-weight: 500; line-height: 1; letter-spacing: 0.3em; text-transform: uppercase; padding: 0.85rem 0; white-space: nowrap; }
+.jb-ticker i { display: block; flex-shrink: 0; align-self: center; width: 6px; height: 6px; margin: 0 1.6rem; background: #080807; transform: rotate(45deg); }
+.jb-body { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; }
+.jb-price {
+  container-type: inline-size;
+  padding: clamp(2rem, 4vw, 3.4rem);
+  display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+  border-right: 1px solid rgba(201,168,76,0.18);
+}
+.jb-kicker { display: flex; align-items: center; gap: 0.9rem; font-size: 0.66rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); }
+.jb-kicker::before { content: ''; width: 34px; height: 1px; background: var(--gold); }
+.jb-num {
+  display: flex; align-items: flex-start; white-space: nowrap;
+  font-family: var(--serif); font-weight: 300; line-height: 0.82; letter-spacing: -0.045em;
+  font-variant-numeric: lining-nums;
+  font-size: clamp(3.6rem, 12vw, 11rem);
+  font-size: clamp(3.4rem, 24cqi, 11rem);
+}
+.jb-num .eur { font-size: 0.28em; line-height: 1; margin: 0.2em 0.1em 0 0; color: var(--gold-light); letter-spacing: 0; }
+.jb-num .a {
+  background: linear-gradient(180deg, #f5e9c8 0%, #e8c96a 38%, #c9a84c 62%, #8a6d22 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+.jb-num .d { color: rgba(201,168,76,0.45); margin: 0 0.03em; }
+.jb-num .b { color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px var(--gold); }
+.jb-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-faint); }
+.jb-meta s { color: var(--text-muted); }
+.jb-copy { padding: clamp(1.8rem, 3.4vw, 3rem); display: flex; flex-direction: column; justify-content: center; }
+.jb-badge {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--gold); color: #080807; margin-bottom: 1.1rem;
+  font-size: 0.6rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; padding: 0.4rem 0.9rem;
+}
+.jb-dot { width: 7px; height: 7px; border-radius: 50%; background: #080807; animation: jb-pulse 1.6s ease-in-out infinite; }
+.jb-title { font-family: var(--serif); font-weight: 300; line-height: 1.1; font-size: clamp(1.7rem, 2.7vw, 2.55rem); margin-bottom: 0.9rem; }
+.jb-title em { font-style: italic; color: var(--gold); }
+.jb-desc { color: var(--text-muted); font-size: 0.85rem; line-height: 1.75; margin-bottom: 0.9rem; }
+.jb-desc strong { color: var(--gold); font-weight: 500; }
+.jb-limit { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.03em; margin-bottom: 1.1rem; }
+.jb-cd-label { font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.55rem; }
+.jb .xmas-countdown { margin: 0 0 1.3rem; }
+.jb .xmas-countdown .cd-seg { min-width: 72px; border-color: rgba(201,168,76,0.38); background: linear-gradient(180deg, rgba(201,168,76,0.13), rgba(201,168,76,0.02)); }
+.jb .xmas-countdown .cd-num { font-size: 2.3rem; }
+.jb-feats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+.jb-feats span { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); border: 1px solid rgba(201,168,76,0.28); padding: 0.32rem 0.75rem; }
+.jb-feats span::before { content: '✓'; color: var(--gold); margin-right: 0.45rem; font-weight: 600; }
+.jb-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+.jb-cta .btn-outline { white-space: nowrap; }
+@keyframes jb-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes jb-marquee { to { transform: translateX(-50%); } }
+@keyframes jb-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@media (max-width: 900px) {
+  .jb-body { grid-template-columns: 1fr; }
+  .jb-price { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.18); }
+}
+@media (max-width: 600px) {
+  .jb { margin: 0 4%; }
+  .jb-ticker span { font-size: 0.6rem; letter-spacing: 0.24em; }
+  .jb-cta { flex-direction: column; align-items: stretch; }
+  .jb-cta .btn-primary, .jb-cta .btn-outline { max-width: none; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jb-inner::before, .jb-ticker-track, .jb-dot { animation: none; }
+}
+
+/* ── ODBROJAVANJE AKCIJE ── */
 .xmas-countdown { margin: 0 0 1.1rem; }
 .xmas-countdown .cd-segs { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .xmas-countdown.center .cd-segs { justify-content: center; }
@@ -820,6 +916,47 @@ section { padding: 8rem 5%; position: relative; z-index: 2; }
   font-size: 0.92rem; white-space: nowrap; font-weight: 600; padding-left: 8px;
 }
 .pricing-table td small { display: block; font-size: 0.7rem; color: var(--text-faint); margin-top: 0.2rem; }
+/* ── CJENIK 2027: stupci cijena / sidrena cijena, oznake, uvjeti ── */
+.pricing-category-header { position: relative; }
+.pricing-table.has-anchor thead th { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-faint); font-weight: 400; text-align: right; padding: 0 0 0.6rem 12px; border-bottom: 1px solid rgba(201,168,76,0.12); }
+.pricing-table.has-anchor thead th:first-child { text-align: left; padding-left: 0; }
+.pricing-table.has-anchor td.p-price { text-align: right; color: var(--gold); font-family: var(--serif); font-size: 0.92rem; white-space: nowrap; font-weight: 600; padding-left: 8px; }
+.pricing-table.has-anchor td.p-anchor { text-align: right; color: var(--text-faint); font-family: var(--sans); font-size: 0.78rem; white-space: nowrap; font-weight: 400; padding-left: 14px; }
+.pricing-table.has-anchor td.p-anchor small { font-size: 0.62rem; margin-top: 0.15rem; }
+.pricing-table .u { font-size: 0.72em; font-weight: 400; opacity: 0.85; margin-left: 0.15em; }
+.pricing-table .p-lbl { display: none; }
+.p-new { display: inline-block; font-family: var(--sans); font-size: 0.55rem; letter-spacing: 0.12em; font-weight: 600; color: #080807; background: var(--gold); padding: 0.1rem 0.4rem; margin-left: 0.4rem; vertical-align: middle; border-radius: 2px; }
+.p-badge { position: absolute; top: 0.35rem; right: 0; font-family: var(--sans); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(201,168,76,0.4); padding: 0.2rem 0.75rem; border-radius: 999px; background: rgba(201,168,76,0.08); }
+.p-sub { font-size: 0.7rem; letter-spacing: 0.06em; color: var(--text-faint); margin-top: 0.6rem; }
+.pricing-category.p-hl { box-shadow: inset 0 0 0 1px rgba(201,168,76,0.35); }
+.pricing-grid { display: block; column-count: 2; column-gap: 1.2rem; background: none; border: none; }
+.pricing-grid > .pricing-category { break-inside: avoid; -webkit-column-break-inside: avoid; margin-bottom: 1.2rem; border: 1px solid var(--border); }
+@media (max-width: 900px) { .pricing-grid { column-count: 1; } }
+.pricing-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; background: var(--border); border: 1px solid var(--border); margin-top: 2px; }
+.pricing-term { background: var(--bg3); padding: 1.5rem 1.8rem; }
+.pricing-term:first-child { border-left: 2px solid var(--gold); }
+.pricing-term h5 { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; font-weight: 500; }
+.pricing-term p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.8; }
+.pricing-term p strong { color: var(--text); font-weight: 400; }
+@media (max-width: 600px) {
+  .pricing-category { padding: 1.6rem 1.2rem; }
+  .p-badge { position: static; display: inline-block; margin-top: 0.6rem; }
+  .pricing-table.has-anchor thead { display: none; }
+  .pricing-table.has-anchor tr { display: grid; grid-template-columns: 1fr auto; column-gap: 0.8rem; padding: 0.4rem 0; }
+  .pricing-table.has-anchor td:first-child { grid-column: 1; grid-row: 1; }
+  .pricing-table.has-anchor td.p-price { grid-column: 2; grid-row: 1; }
+  .pricing-table.has-anchor td.p-anchor { grid-column: 1 / -1; grid-row: 2; text-align: left; padding: 0 0 0.5rem 0; font-size: 0.72rem; }
+  .pricing-table .p-lbl { display: inline; }
+  .pricing-table.has-anchor td.p-anchor small { display: inline; margin-left: 0.4rem; }
+}
+.footer-legal { border-top: 1px solid rgba(201,168,76,0.08); padding: 2rem 0 1.6rem; margin-bottom: 2rem; }
+.footer-legal-name { font-family: var(--serif); font-size: 1.05rem; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 1rem; }
+.footer-legal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 3rem; }
+.footer-legal-grid p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 0.35rem; }
+.footer-legal-grid a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+.footer-legal-grid a:hover { color: var(--gold); }
+@media (max-width: 900px) { .footer-legal-grid { grid-template-columns: 1fr; gap: 0; } }
+
 
 /* ── RECENZIJE ── */
 #recenzije { background: var(--bg); position: relative; z-index: 2; }
@@ -1092,18 +1229,18 @@ footer::before {
     </div>
   </div>
 
-  <!-- ══ PROMO BAR — PREDBLAGDANSKA AKCIJA ══ -->
+  <!-- ══ PROMO BAR — SIJEČANJSKA AKCIJA ══ -->
   <div class="promo-bar" id="promo-bar">
     <div class="promo-bar-inner">
-      <span class="promo-bar-badge" data-hr="🎄 Predblagdanska akcija" data-en="🎄 Pre-holiday offer">🎄 Predblagdanska akcija</span>
+      <span class="promo-bar-badge" data-hr="Siječanjska akcija" data-en="January offer">Siječanjska akcija</span>
       <span class="promo-bar-text">
         <strong data-hr="Web + vizualni koncept od 290 €" data-en="Website + visual concept from 290 €">Web + vizualni koncept od 290 €</strong>
         <span class="sep promo-opt">·</span>
         <span class="promo-opt" data-hr="preko 50% popusta do popunjenja termina" data-en="over 50% off until slots are filled">preko 50% popusta do popunjenja termina</span>
         <span class="sep">·</span>
-        <span class="promo-timer">⏳ <b class="js-countdown-inline" data-deadline="2026-12-20T23:59:59+01:00"></b></span>
+        <span class="promo-timer">⏳ <b class="js-countdown-inline" data-deadline="2027-01-24T23:59:59+01:00"></b></span>
       </span>
-      <a href="https://wa.me/385976002753?text=Pozdrav%21%20Zanima%20me%20predblagdanska%20akcija%20%28web%20stranica%20%2B%20vizualni%20koncept%29.%20Molim%20besplatnu%20procjenu%20i%20koncept." target="_blank" rel="noopener" class="promo-bar-cta"><span class="btn-wa-inner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-hr="Besplatna procjena i koncept" data-en="Free estimate and concept">Besplatna procjena i koncept</span></span></a>
+      <a href="https://wa.me/385976002753?text=Pozdrav%21%20Zanima%20me%20sije%C4%8Danjska%20akcija%20%28web%20stranica%20%2B%20vizualni%20koncept%29.%20Molim%20besplatnu%20procjenu%20i%20koncept." target="_blank" rel="noopener" class="promo-bar-cta"><span class="btn-wa-inner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-hr="Besplatna procjena i koncept" data-en="Free estimate and concept">Besplatna procjena i koncept</span></span></a>
       <button class="promo-bar-close" id="promo-close" aria-label="Zatvori">✕</button>
     </div>
   </div>
@@ -1218,7 +1355,7 @@ footer::before {
         <h2 class="section-title" data-hr="Tamo gdje iskustvo <em>susreće inovaciju</em>" data-en="Where experience <em>meets innovation</em>">Tamo gdje iskustvo <em>susreće inovaciju</em></h2>
         <div class="divider"></div>
         <p data-hr="Moje ime je <strong>Krunoslav Kezić</strong>, a moj kreativni put započeo je prije više od 15 godina iza objektiva fotoaparata. Kroz to desetljeće i pol, naučio sam da fotografija nije samo pritisak na gumb, to je razumijevanje svjetla, hvatanje teksture i pričanje priče koja ne treba riječi." data-en="My name is <strong>Krunoslav Kezić</strong>, and my creative journey began over 15 years ago behind the camera lens. Through that decade and a half, I learned that photography isn't just pressing a button; it's understanding light, capturing texture, and telling a story that needs no words.">Moje ime je <strong>Krunoslav Kezić</strong>, a moj kreativni put započeo je prije više od 15 godina iza objektiva fotoaparata. Kroz to desetljeće i pol, naučio sam da fotografija nije samo pritisak na gumb, to je razumijevanje svjetla, hvatanje teksture i pričanje priče koja ne treba riječi.</p>
-        <p data-hr="Danas, kroz svoj obrt Kezić Vizuali, tu istu strast i profesionalnu preciznost unosim u novu eru vizualnih komunikacija." data-en="Today, through my studio Kezić Vizuali, I bring that same passion and professional precision into a new era of visual communications.">Danas, kroz svoj obrt Kezić Vizuali, tu istu strast i profesionalnu preciznost unosim u novu eru vizualnih komunikacija.</p>
+        <p data-hr="Danas, kroz svoju tvrtku Kezić Vizuali j.d.o.o., tu istu strast i profesionalnu preciznost unosim u novu eru vizualnih komunikacija." data-en="Today, through my company Kezić Vizuali j.d.o.o., I bring that same passion and professional precision into a new era of visual communications.">Danas, kroz svoju tvrtku Kezić Vizuali j.d.o.o., tu istu strast i profesionalnu preciznost unosim u novu eru vizualnih komunikacija.</p>
         
         <div class="omeni-philosophy">
           <div class="omeni-philosophy-title" data-hr="Moja filozofija: Umjetnost vođena ljudskim okom" data-en="My philosophy: Art guided by the human eye">Moja filozofija: Umjetnost vođena ljudskim okom</div>
@@ -1258,40 +1395,46 @@ footer::before {
     </div>
   </section>
 
-  <!-- ══ PREDBLAGDANSKA AKCIJA BANNER ══ -->
-  <div class="akcija-banner reveal">
-    <div class="akcija-banner-inner">
-      <div class="akcija-banner-content">
-        <div class="akcija-price-col">
-          <div class="akcija-price-label" data-hr="Predblagdanska cijena" data-en="Pre-holiday price">Predblagdanska cijena</div>
-          <div class="akcija-price-num range"><sup>€</sup>290–390</div>
-          <div class="akcija-price-sub" data-hr="jednokratno" data-en="one-time">jednokratno</div>
-          <div class="akcija-regular"><span data-hr="redovna cijena" data-en="regular price">redovna cijena</span> <s>800 €+</s></div>
-        </div>
-        <div class="akcija-text-col">
-          <span class="akcija-badge" data-hr="🎄 Predblagdanska akcija" data-en="🎄 Pre-holiday offer">🎄 Predblagdanska akcija</span>
-          <div class="akcija-title" data-hr="Vaš web. Zauvijek vaš.<br><em>Besplatan hosting — zauvijek.</em>" data-en="Your web. Yours forever.<br><em>Free hosting — forever.</em>">Vaš web. Zauvijek vaš.<br><em>Besplatan hosting — zauvijek.</em></div>
-          <div class="akcija-desc" data-hr="<strong>Predblagdanska ponuda:</strong> kompletna izrada ultra-brze web stranice + vizualni koncept za 290 € – 390 € (redovna cijena 800 €+). Kompletan profesionalni web za obrt, OPG ili udrugu. Fotografiranje, copywriting, SEO, kontakt forma i domena, sve u jednoj cijeni. Jednom platite, nikad više nikome." data-en="<strong>Pre-holiday offer:</strong> complete ultra-fast website + visual concept for €290 – €390 (regular price €800+). Complete professional website for trades, family farms, or associations. Photography, copywriting, SEO, contact form, and domain — all in one price. Pay once, never again to anyone."><strong>Predblagdanska ponuda:</strong> kompletna izrada ultra-brze web stranice + vizualni koncept za 290 € – 390 € (redovna cijena 800 €+). Kompletan profesionalni web za obrt, OPG ili udrugu. Fotografiranje, copywriting, SEO, kontakt forma i domena — sve u jednoj cijeni. Jednom platite, nikad više nikome.</div>
-          <div class="akcija-limit" data-hr="Akcija vrijedi samo za prvih 10 projekata, do 20. prosinca, ili do popunjenja slobodnih termina." data-en="The offer applies to the first 10 projects only, until 20 December — or until the available slots are filled.">Akcija vrijedi samo za prvih 10 projekata, do 20. prosinca — ili do popunjenja slobodnih termina.</div>
-          <div class="xmas-countdown js-countdown" data-deadline="2026-12-20T23:59:59+01:00">
-            <div class="cd-segs">
-              <div class="cd-seg"><span class="cd-num" data-unit="d">--</span><span class="cd-lbl" data-hr="dana" data-en="days">dana</span></div>
-              <div class="cd-seg"><span class="cd-num" data-unit="h">--</span><span class="cd-lbl" data-hr="sati" data-en="hours">sati</span></div>
-              <div class="cd-seg"><span class="cd-num" data-unit="m">--</span><span class="cd-lbl" data-hr="min" data-en="min">min</span></div>
-              <div class="cd-seg"><span class="cd-num" data-unit="s">--</span><span class="cd-lbl" data-hr="sek" data-en="sec">sek</span></div>
+  <!-- ══ SIJEČANJSKA AKCIJA BANER ══ -->
+  <div class="jb reveal" id="akcija">
+    <div class="jb-inner">
+      <div class="jb-surface">
+        <div class="jb-ticker" aria-hidden="true"><div class="jb-ticker-track"><span data-hr="Siječanjska akcija" data-en="January offer">Siječanjska akcija</span><i></i><span data-hr="01.01. – 24.01.2027." data-en="1 – 24 Jan 2027">01.01. – 24.01.2027.</span><i></i><span data-hr="Web + vizualni koncept" data-en="Website + visual concept">Web + vizualni koncept</span><i></i><span data-hr="Hosting zauvijek besplatan" data-en="Free hosting forever">Hosting zauvijek besplatan</span><i></i><span data-hr="Bez pretplate" data-en="No subscription">Bez pretplate</span><i></i><span data-hr="Siječanjska akcija" data-en="January offer">Siječanjska akcija</span><i></i><span data-hr="01.01. – 24.01.2027." data-en="1 – 24 Jan 2027">01.01. – 24.01.2027.</span><i></i><span data-hr="Web + vizualni koncept" data-en="Website + visual concept">Web + vizualni koncept</span><i></i><span data-hr="Hosting zauvijek besplatan" data-en="Free hosting forever">Hosting zauvijek besplatan</span><i></i><span data-hr="Bez pretplate" data-en="No subscription">Bez pretplate</span><i></i><span data-hr="Siječanjska akcija" data-en="January offer">Siječanjska akcija</span><i></i><span data-hr="01.01. – 24.01.2027." data-en="1 – 24 Jan 2027">01.01. – 24.01.2027.</span><i></i><span data-hr="Web + vizualni koncept" data-en="Website + visual concept">Web + vizualni koncept</span><i></i><span data-hr="Hosting zauvijek besplatan" data-en="Free hosting forever">Hosting zauvijek besplatan</span><i></i><span data-hr="Bez pretplate" data-en="No subscription">Bez pretplate</span><i></i><span data-hr="Siječanjska akcija" data-en="January offer">Siječanjska akcija</span><i></i><span data-hr="01.01. – 24.01.2027." data-en="1 – 24 Jan 2027">01.01. – 24.01.2027.</span><i></i><span data-hr="Web + vizualni koncept" data-en="Website + visual concept">Web + vizualni koncept</span><i></i><span data-hr="Hosting zauvijek besplatan" data-en="Free hosting forever">Hosting zauvijek besplatan</span><i></i><span data-hr="Bez pretplate" data-en="No subscription">Bez pretplate</span><i></i></div></div>
+        <div class="jb-body">
+          <div class="jb-price">
+            <div class="jb-kicker" data-hr="Akcijska cijena" data-en="Offer price">Akcijska cijena</div>
+            <div class="jb-num" role="img" aria-label="290 – 390 €"><span class="eur">€</span><span class="a">290</span><span class="d">–</span><span class="b">390</span></div>
+            <div class="jb-meta">
+              <span data-hr="jednokratno" data-en="one-time">jednokratno</span>
+              <span><span data-hr="redovna cijena" data-en="regular price">redovna cijena</span> <s>800 €+</s></span>
             </div>
-            <span class="cd-ended" data-hr="Akcija je završena" data-en="The offer has ended">Akcija je završena</span>
           </div>
-          <div class="akcija-feats">
-            <span class="akcija-feat" data-hr="Ultra-brzo" data-en="Ultra-fast">Ultra-brzo</span>
-            <span class="akcija-feat" data-hr="Do 6 podstranica" data-en="Up to 6 subpages">Do 6 podstranica</span>
-            <span class="akcija-feat" data-hr="SEO optimizirano" data-en="SEO optimized">SEO optimizirano</span>
-            <span class="akcija-feat" data-hr="Bez pretplate" data-en="No subscription">Bez pretplate</span>
+          <div class="jb-copy">
+            <span class="jb-badge"><span class="jb-dot"></span><span data-hr="Siječanjska akcija · 01.–24.01.2027." data-en="January offer · 1–24 Jan 2027">Siječanjska akcija · 01.–24.01.2027.</span></span>
+            <div class="jb-title" data-hr="Vaš web. Zauvijek vaš.<br><em>Besplatan hosting — zauvijek.</em>" data-en="Your web. Yours forever.<br><em>Free hosting — forever.</em>">Vaš web. Zauvijek vaš.<br><em>Besplatan hosting — zauvijek.</em></div>
+            <div class="jb-desc" data-hr="<strong>Siječanjska akcija:</strong> kompletna izrada ultra-brze web stranice + vizualni koncept za 290 € – 390 € (redovna cijena 800 €+). Kompletan profesionalni web za tvrtku, OPG ili udrugu. Fotografiranje, copywriting, SEO, kontakt forma i domena, sve u jednoj cijeni. Jednom platite, nikad više nikome. Cijene su konačne, društvo nije u sustavu PDV-a." data-en="<strong>January offer:</strong> complete ultra-fast website + visual concept for €290 – €390 (regular price €800+). Complete professional website for companies, family farms, or associations. Photography, copywriting, SEO, contact form and domain, all in one price. Pay once, never again to anyone. Prices are final; the company is not in the VAT system."><strong>Siječanjska akcija:</strong> kompletna izrada ultra-brze web stranice + vizualni koncept za 290 € – 390 € (redovna cijena 800 €+). Kompletan profesionalni web za tvrtku, OPG ili udrugu. Fotografiranje, copywriting, SEO, kontakt forma i domena, sve u jednoj cijeni. Jednom platite, nikad više nikome. Cijene su konačne, društvo nije u sustavu PDV-a.</div>
+            <div class="jb-limit" data-hr="Akcija vrijedi od 1. do 24. siječnja 2027., samo za prvih 10 projekata, ili do popunjenja slobodnih termina." data-en="The offer runs from 1 to 24 January 2027, for the first 10 projects only, or until the available slots are filled.">Akcija vrijedi od 1. do 24. siječnja 2027., samo za prvih 10 projekata, ili do popunjenja slobodnih termina.</div>
+            <div class="jb-cd-label" data-hr="Do kraja akcije" data-en="Offer ends in">Do kraja akcije</div>
+            <div class="xmas-countdown js-countdown" data-deadline="2027-01-24T23:59:59+01:00">
+              <div class="cd-segs">
+                <div class="cd-seg"><span class="cd-num" data-unit="d">--</span><span class="cd-lbl" data-hr="dana" data-en="days">dana</span></div>
+                <div class="cd-seg"><span class="cd-num" data-unit="h">--</span><span class="cd-lbl" data-hr="sati" data-en="hours">sati</span></div>
+                <div class="cd-seg"><span class="cd-num" data-unit="m">--</span><span class="cd-lbl" data-hr="min" data-en="min">min</span></div>
+                <div class="cd-seg"><span class="cd-num" data-unit="s">--</span><span class="cd-lbl" data-hr="sek" data-en="sec">sek</span></div>
+              </div>
+              <span class="cd-ended" data-hr="Akcija je završena" data-en="The offer has ended">Akcija je završena</span>
+            </div>
+            <div class="jb-feats">
+              <span data-hr="Ultra-brzo" data-en="Ultra-fast">Ultra-brzo</span>
+              <span data-hr="Do 6 podstranica" data-en="Up to 6 subpages">Do 6 podstranica</span>
+              <span data-hr="SEO optimizirano" data-en="SEO optimized">SEO optimizirano</span>
+              <span data-hr="Bez pretplate" data-en="No subscription">Bez pretplate</span>
+            </div>
+            <div class="jb-cta">
+              <a href="https://wa.me/385976002753?text=Pozdrav%21%20Zanima%20me%20sije%C4%8Danjska%20akcija%20%28web%20stranica%20%2B%20vizualni%20koncept%29.%20Molim%20besplatnu%20procjenu%20i%20koncept." target="_blank" rel="noopener" class="btn-primary akcija-wa"><span class="btn-wa-inner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-hr="Zatražite besplatnu procjenu i koncept" data-en="Request a free estimate and concept">Zatražite besplatnu procjenu i koncept</span></span></a>
+              <a href="ponuda100.html" class="btn-outline" data-hr="Pogledaj ponudu &rarr;" data-en="View offer &rarr;">Pogledaj ponudu &rarr;</a>
+            </div>
           </div>
-        </div>
-        <div class="akcija-cta-col">
-          <a href="https://wa.me/385976002753?text=Pozdrav%21%20Zanima%20me%20predblagdanska%20akcija%20%28web%20stranica%20%2B%20vizualni%20koncept%29.%20Molim%20besplatnu%20procjenu%20i%20koncept." target="_blank" rel="noopener" class="btn-primary akcija-wa"><span class="btn-wa-inner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-hr="Zatražite besplatnu procjenu i koncept" data-en="Request a free estimate and concept">Zatražite besplatnu procjenu i koncept</span></span></a>
-          <a href="ponuda100.html" class="btn-outline" style="white-space: nowrap; display: block; text-align: center;" data-hr="Pogledaj ponudu &rarr;" data-en="View offer &rarr;">Pogledaj ponudu &rarr;</a>
         </div>
       </div>
     </div>
@@ -1312,7 +1455,7 @@ footer::before {
     </div>
     <div class="web-offer-price-box">
       <div class="web-offer-price-label" data-hr="Od" data-en="From">Od</div>
-      <div class="web-offer-price"><sup>€</sup>800+</div>
+      <div class="web-offer-price"><sup>€</sup>850+</div>
       <a href="#kontakt" class="btn-primary" style="display: block; text-align: center;" data-hr="Zatražite Ponudu" data-en="Get a Quote">Zatražite Ponudu</a>
     </div>
   </div>
@@ -1323,47 +1466,72 @@ footer::before {
     <h2 class="section-title" data-hr="Naše Usluge i <em>Cjenik</em>" data-en="Our Services &amp; <em>Pricing</em>">Naše Usluge i <em>Cjenik</em></h2>
     <div class="divider"></div>
     <div class="pricing-intro reveal">
-      <p data-hr="Sve cijene su izražene u eurima (€). Kezić Vizuali nisu u sustavu PDV-a. Prikazani cjenik je informativnog karaktera, konačna cijena ovisi o specifičnostima projekta." data-en="All prices are in euros (€). Kezić Vizuali is not in the VAT system. The displayed price list is informative; the final price depends on project specifics.">Sve cijene su izražene u eurima (€). Kezić Vizuali nisu u sustavu PDV-a. Prikazani cjenik je informativnog karaktera, konačna cijena ovisi o specifičnostima projekta.</p>
+      <p data-hr="Kompletni službeni cjenik 2027. sa sidrenim (baznim) cijenama. Sve cijene su izražene u eurima (€). Društvo nije u sustavu PDV-a (cijene su konačne). Sidrene cijene sukladno propisima od 17. 11. 2026. Prikazani cjenik je informativnog karaktera, konačna cijena ovisi o specifičnostima projekta." data-en="Complete official 2027 price list with anchor (base) prices. All prices are in euros (€). The company is not in the VAT system (prices are final). Anchor prices in accordance with regulations from 17 November 2026. The displayed price list is informative; the final price depends on project specifics.">Kompletni službeni cjenik 2027. sa sidrenim (baznim) cijenama. Sve cijene su izražene u eurima (€). Društvo nije u sustavu PDV-a (cijene su konačne). Sidrene cijene sukladno propisima od 17. 11. 2026. Prikazani cjenik je informativnog karaktera, konačna cijena ovisi o specifičnostima projekta.</p>
     </div>
 
     <div class="pricing-grid reveal">
       <div class="pricing-category">
         <div class="pricing-category-header">
           <div class="pricing-category-num">01</div>
-          <div class="pricing-category-title" data-hr="Fotografiranje" data-en="Photography">Fotografiranje</div>
+          <div class="pricing-category-title" data-hr="Fotografiranje &amp; Video" data-en="Photography &amp; Video">Fotografiranje &amp; Video</div>
+          <span class="p-badge" data-hr="11 USLUGA" data-en="11 SERVICES">11 USLUGA</span>
         </div>
-        <table class="pricing-table">
+        <table class="pricing-table has-anchor">
+          <thead><tr><th data-hr="Usluga" data-en="Service">Usluga</th><th data-hr="Cijena" data-en="Price">Cijena</th><th data-hr="Sidrena (bazna) cijena" data-en="Anchor (base) price">Sidrena (bazna) cijena</th></tr></thead>
           <tr>
-            <td data-hr="Portretno fotografiranje <small>osnovna sesija, do 1 sat, digitalne fotografije obrađene</small>" data-en="Portrait photography <small>basic session, up to 1 hr, digital photos processed</small>">Portretno fotografiranje <small>osnovna sesija, do 1 sat, digitalne fotografije obrađene</small></td>
-            <td data-hr="od 80,00 €" data-en="from 80.00 €">od 80,00 €</td>
+            <td data-hr="Portretno fotografiranje (do 1 sat) <small>Osnovna sesija, obrađene digitalne fotografije</small>" data-en="Portrait photography (up to 1 hr) <small>Basic session, processed digital photos</small>">Portretno fotografiranje (do 1 sat) <small>Osnovna sesija, obrađene digitalne fotografije</small></td>
+            <td class="p-price" data-hr="120,00 €" data-en="120.00 €">120,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>80,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>80.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>80,00 €<small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Poslovni portreti / Headshots <small>za web, LinkedIn, tisak – do 10 finalnih fotografija</small>" data-en="Business portraits / Headshots <small>for web, LinkedIn, print &ndash; up to 10 final photos</small>">Poslovni portreti / Headshots <small>za web, LinkedIn, tisak – do 10 finalnih fotografija</small></td>
-            <td data-hr="od 100,00 €" data-en="from 100.00 €">od 100,00 €</td>
+            <td data-hr="Poslovni portreti / Headshots <small>Za web, LinkedIn i tisak — do 10 finalnih fotografija</small>" data-en="Business portraits / Headshots <small>For web, LinkedIn and print — up to 10 final photos</small>">Poslovni portreti / Headshots <small>Za web, LinkedIn i tisak — do 10 finalnih fotografija</small></td>
+            <td class="p-price" data-hr="130,00 €" data-en="130.00 €">130,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>100,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>100.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>100,00 €<small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Obiteljsko fotografiranje <small>do 1,5 sat, vanjska ili unutarnja lokacija</small>" data-en="Family photography <small>up to 1.5 hrs, outdoor or indoor location</small>">Obiteljsko fotografiranje <small>do 1,5 sat, vanjska ili unutarnja lokacija</small></td>
-            <td data-hr="od 150,00 €" data-en="from 150.00 €">od 150,00 €</td>
+            <td data-hr="Obiteljsko fotografiranje (do 1,5 sat) <small>Vanjska ili unutarnja lokacija</small>" data-en="Family photography (up to 1.5 hrs) <small>Outdoor or indoor location</small>">Obiteljsko fotografiranje (do 1,5 sat) <small>Vanjska ili unutarnja lokacija</small></td>
+            <td class="p-price" data-hr="170,00 €" data-en="170.00 €">170,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>150,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>150.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>150,00 €<small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Vjenčano fotografiranje <small>cijeli dan, neograničen broj fotografija, online galerija</small>" data-en="Wedding photography <small>full day, unlimited photos, online gallery</small>">Vjenčano fotografiranje <small>cijeli dan, neograničen broj fotografija, online galerija</small></td>
-            <td data-hr="od 600,00 €" data-en="from 600.00 €">od 600,00 €</td>
+            <td data-hr="Vjenčano fotografiranje (cijeli dan) <small>Osnovni paket — ovisno o angažmanu, broju fotografa, trajanju i opciji video snimanja</small>" data-en="Wedding photography (full day) <small>Basic package — depends on engagement, number of photographers, duration and video option</small>">Vjenčano fotografiranje (cijeli dan) <small>Osnovni paket — ovisno o angažmanu, broju fotografa, trajanju i opciji video snimanja</small></td>
+            <td class="p-price" data-hr="od 850,00 €" data-en="from 850.00 €">od 850,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>600,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>600.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>600,00 €<small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Fotografiranje za društvene mreže <small>za obrte, restorane, brendove – sesija + obrada</small>" data-en="Social media photography <small>for trades, restaurants, brands &ndash; session + processing</small>">Fotografiranje za društvene mreže <small>za obrte, restorane, brendove – sesija + obrada</small></td>
-            <td data-hr="od 80,00 € <small>/ sat</small>" data-en="from 80.00 € <small>/ hr</small>">od 80,00 € <small>/ sat</small></td>
+            <td data-hr="Fotografiranje za društvene mreže <small>Za tvrtke, restorane i brendove — sesija + obrada</small>" data-en="Social media photography <small>For companies, restaurants and brands — session + processing</small>">Fotografiranje za društvene mreže <small>Za tvrtke, restorane i brendove — sesija + obrada</small></td>
+            <td class="p-price" data-hr="80,00 € <span class='u'>/ sat</span>" data-en="80.00 € <span class='u'>/ hr</span>">80,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>80,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>80.00 € <span class='u'>/ hr</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>80,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Vizualno dokumentiranje događanja i PR <small>prvi sat / svaki sljedeći sat</small>" data-en="Visual documentation of events and PR <small>first hour / each subsequent hour</small>">Vizualno dokumentiranje događanja i PR <small>prvi sat / svaki sljedeći sat</small></td>
-            <td>80,00 € / 50,00 €</td>
+            <td data-hr="Dokumentiranje događanja i PR <small>Prvi sat 80,00 € · svaki sljedeći sat 50,00 €</small>" data-en="Event documentation and PR <small>First hour 80.00 € · each subsequent hour 50.00 €</small>">Dokumentiranje događanja i PR <small>Prvi sat 80,00 € · svaki sljedeći sat 50,00 €</small></td>
+            <td class="p-price" data-hr="80,00 € / 50,00 €" data-en="80.00 € / 50.00 €">80,00 € / 50,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>80,00 € / 50,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>80.00 € / 50.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>80,00 € / 50,00 €<small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Fotografiranje interijera i nekretnina <small>do 15 finalnih vizuala po objektu</small>" data-en="Interior and real estate photography <small>up to 15 final visuals per object</small>">Fotografiranje interijera i nekretnina <small>do 15 finalnih vizuala po objektu</small></td>
-            <td data-hr="od 120,00 € <small>/ obj.</small>" data-en="from 120.00 € <small>/ obj.</small>">od 120,00 € <small>/ obj.</small></td>
+            <td data-hr="Fotografiranje interijera i nekretnina <small>Do 15 finalnih vizuala po objektu</small>" data-en="Interior and real estate photography <small>Up to 15 final visuals per property</small>">Fotografiranje interijera i nekretnina <small>Do 15 finalnih vizuala po objektu</small></td>
+            <td class="p-price" data-hr="od 130,00 € <span class='u'>/ obj.</span>" data-en="from 130.00 € <span class='u'>/ obj.</span>">od 130,00 € <span class='u'>/ obj.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>120,00 € <span class='u'>/ obj.</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>120.00 € <span class='u'>/ obj.</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>120,00 € <span class='u'>/ obj.</span><small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Vizualni sadržaj za kataloge i e-commerce" data-en="Visual content for catalogs and e-commerce">Vizualni sadržaj za kataloge i e-commerce</td>
-            <td data-hr="20,00 € <small>/ art.</small>" data-en="20.00 € <small>/ item</small>">20,00 € <small>/ art.</small></td>
+            <td data-hr="Katalozi i e-commerce (artikli) <small>Produktna fotografija i obrada po artiklu</small>" data-en="Catalogs and e-commerce (items) <small>Product photography and processing per item</small>">Katalozi i e-commerce (artikli) <small>Produktna fotografija i obrada po artiklu</small></td>
+            <td class="p-price" data-hr="20,00 € <span class='u'>/ art.</span>" data-en="20.00 € <span class='u'>/ item</span>">20,00 € <span class='u'>/ art.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>20,00 € <span class='u'>/ art.</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>20.00 € <span class='u'>/ item</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>20,00 € <span class='u'>/ art.</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Kratki promo video / Reels / TikTok <span class='p-new'>NOVO</span> <small>Snimanje + montaža (30–60 sek.) · Paket 4 kom.: 280,00 €</small>" data-en="Short promo video / Reels / TikTok <span class='p-new'>NEW</span> <small>Filming + editing (30–60 sec) · Package of 4: 280.00 €</small>">Kratki promo video / Reels / TikTok <span class='p-new'>NOVO</span> <small>Snimanje + montaža (30–60 sek.) · Paket 4 kom.: 280,00 €</small></td>
+            <td class="p-price" data-hr="95,00 € <span class='u'>/ kom.</span>" data-en="95.00 € <span class='u'>/ pc</span>">95,00 € <span class='u'>/ kom.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>95,00 € <span class='u'>/ kom.</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>95.00 € <span class='u'>/ pc</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>95,00 € <span class='u'>/ kom.</span><small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Snimanje iz zraka (dron) <span class='p-new'>NOVO</span> <small>Do 40 min leta, 10 obrađenih fotki + kratki video kadar</small>" data-en="Aerial filming (drone) <span class='p-new'>NEW</span> <small>Up to 40 min of flight, 10 processed photos + short video clip</small>">Snimanje iz zraka (dron) <span class='p-new'>NOVO</span> <small>Do 40 min leta, 10 obrađenih fotki + kratki video kadar</small></td>
+            <td class="p-price" data-hr="200,00 € <span class='u'>/ let</span>" data-en="200.00 € <span class='u'>/ flight</span>">200,00 € <span class='u'>/ let</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>200,00 € <span class='u'>/ let</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>200.00 € <span class='u'>/ flight</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>200,00 € <span class='u'>/ let</span><small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Snimanje objekata u priobalju i moru <span class='p-new'>NOVO</span> <small>Foto/video dokumentacija obalnih objekata (+ putni trošak)</small>" data-en="Filming coastal and sea structures <span class='p-new'>NEW</span> <small>Photo/video documentation of coastal structures (+ travel costs)</small>">Snimanje objekata u priobalju i moru <span class='p-new'>NOVO</span> <small>Foto/video dokumentacija obalnih objekata (+ putni trošak)</small></td>
+            <td class="p-price" data-hr="150,00 € <span class='u'>/ izlazak</span>" data-en="150.00 € <span class='u'>/ trip</span>">150,00 € <span class='u'>/ izlazak</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>150,00 € <span class='u'>/ izlazak</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>150.00 € <span class='u'>/ trip</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>150,00 € <span class='u'>/ izlazak</span><small>na 29. 12. 2026.</small></td>
           </tr>
         </table>
       </div>
@@ -1372,31 +1540,44 @@ footer::before {
         <div class="pricing-category-header">
           <div class="pricing-category-num">02</div>
           <div class="pricing-category-title" data-hr="Web Dizajn i Digitalna Rješenja" data-en="Web Design and Digital Solutions">Web Dizajn i Digitalna Rješenja</div>
+          
         </div>
-        <table class="pricing-table">
+        <table class="pricing-table has-anchor">
+          <thead><tr><th data-hr="Usluga" data-en="Service">Usluga</th><th data-hr="Cijena" data-en="Price">Cijena</th><th data-hr="Sidrena (bazna) cijena" data-en="Anchor (base) price">Sidrena (bazna) cijena</th></tr></thead>
           <tr>
-            <td data-hr="Izrada web stranice – predblagdanska akcija <small>web + vizualni koncept, fotografiranje, copywriting, SEO, kontakt forma · prvih 10 projekata do 20.12.</small>" data-en="Website creation &ndash; pre-holiday offer <small>website + visual concept, photography, copywriting, SEO, contact form · first 10 projects until 20 Dec</small>">Izrada web stranice – predblagdanska akcija <small>web + vizualni koncept, fotografiranje, copywriting, SEO, kontakt forma · prvih 10 projekata do 20.12.</small></td>
-            <td>290,00 – 390,00 €</td>
+            <td data-hr="Web stranica — One-Page / Landing <span class='p-new'>NOVO</span> <small>Brza promotivna stranica, prilagođena mobitelima</small>" data-en="Website — One-Page / Landing <span class='p-new'>NEW</span> <small>Quick promotional page, mobile-friendly</small>">Web stranica — One-Page / Landing <span class='p-new'>NOVO</span> <small>Brza promotivna stranica, prilagođena mobitelima</small></td>
+            <td class="p-price" data-hr="420,00 €" data-en="420.00 €">420,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>420,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>420.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>420,00 €<small>na 29. 12. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Izrada web stranice – standardna ponuda <small>do 6 podstranica, prilagođeni dizajn</small>" data-en="Website creation &ndash; standard offer <small>up to 6 subpages, custom design</small>">Izrada web stranice – standardna ponuda <small>do 6 podstranica, prilagođeni dizajn</small></td>
-            <td data-hr="od 800,00 €" data-en="from 800.00 €">od 800,00 €</td>
+            <td data-hr="Web stranica — Standard (do 6 podstr.) <small>Prilagođeni dizajn, SEO optimizacija, bez pretplate</small>" data-en="Website — Standard (up to 6 subpages) <small>Custom design, SEO optimization, no subscription</small>">Web stranica — Standard (do 6 podstr.) <small>Prilagođeni dizajn, SEO optimizacija, bez pretplate</small></td>
+            <td class="p-price" data-hr="850,00 €" data-en="850.00 €">850,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>800,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>800.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>800,00 €<small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Web stranica – napredni projekt <small>webshop, višejezičnost, posebne funkcionalnosti</small>" data-en="Website &ndash; advanced project <small>webshop, multilingualism, special features</small>">Web stranica – napredni projekt <small>webshop, višejezičnost, posebne funkcionalnosti</small></td>
-            <td data-hr="od 800,00 €" data-en="from 800.00 €">od 800,00 €</td>
+            <td data-hr="Web stranica — napredni projekt <small>Webshop, višejezičnost, posebne funkcionalnosti (po projektu)</small>" data-en="Website — advanced project <small>Webshop, multilingualism, special features (per project)</small>">Web stranica — napredni projekt <small>Webshop, višejezičnost, posebne funkcionalnosti (po projektu)</small></td>
+            <td class="p-price" data-hr="od 850,00 €" data-en="from 850.00 €">od 850,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>800,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>800.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>800,00 €<small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Postavljanje Payhip online trgovine" data-en="Payhip online store setup">Postavljanje Payhip online trgovine</td>
-            <td>150,00 €</td>
+            <td data-hr="Postavljanje Payhip online trgovine <small>Kompletna postavka trgovine za digitalne proizvode</small>" data-en="Payhip online store setup <small>Complete store setup for digital products</small>">Postavljanje Payhip online trgovine <small>Kompletna postavka trgovine za digitalne proizvode</small></td>
+            <td class="p-price" data-hr="150,00 €" data-en="150.00 €">150,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>150,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>150.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>150,00 €<small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Tehničko održavanje web stranice <small>mjesečni paušal</small>" data-en="Technical website maintenance <small>monthly flat rate</small>">Tehničko održavanje web stranice <small>mjesečni paušal</small></td>
-            <td data-hr="40,00 € <small>/ mj.</small>" data-en="40.00 € <small>/ mo</small>">40,00 € <small>/ mj.</small></td>
+            <td data-hr="Tehničko održavanje web stranice <small>Mjesečni paušal (izmjene sadržaja i podrška)</small>" data-en="Technical website maintenance <small>Monthly flat rate (content changes and support)</small>">Tehničko održavanje web stranice <small>Mjesečni paušal (izmjene sadržaja i podrška)</small></td>
+            <td class="p-price" data-hr="50,00 € <span class='u'>/ mj.</span>" data-en="50.00 € <span class='u'>/ mo</span>">50,00 € <span class='u'>/ mj.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ mj.</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>40.00 € <span class='u'>/ mo</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ mj.</span><small>na 10. 9. 2026.</small></td>
           </tr>
           <tr>
-            <td data-hr="Zakup hostinga i domene" data-en="Hosting and domain registration">Zakup hostinga i domene</td>
-            <td data-hr="od 120,00 € <small>/ god.</small>" data-en="from 120.00 € <small>/ yr</small>">od 120,00 € <small>/ god.</small></td>
+            <td data-hr="Zakup hostinga i domene <small>Godišnji zakup (za projekte izvan GitHub Pagesa)</small>" data-en="Hosting and domain registration <small>Annual rental (for projects outside GitHub Pages)</small>">Zakup hostinga i domene <small>Godišnji zakup (za projekte izvan GitHub Pagesa)</small></td>
+            <td class="p-price" data-hr="120,00 € <span class='u'>/ god.</span>" data-en="120.00 € <span class='u'>/ yr</span>">120,00 € <span class='u'>/ god.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>120,00 € <span class='u'>/ god.</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>120.00 € <span class='u'>/ yr</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>120,00 € <span class='u'>/ god.</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Digitalni flipbook (PDF + QR kod) <span class='p-new'>NOVO</span> <small>Pretvorba kataloga/cjenika u interaktivni link za listanje</small>" data-en="Digital flipbook (PDF + QR code) <span class='p-new'>NEW</span> <small>Conversion of a catalog/price list into an interactive flip-through link</small>">Digitalni flipbook (PDF + QR kod) <span class='p-new'>NOVO</span> <small>Pretvorba kataloga/cjenika u interaktivni link za listanje</small></td>
+            <td class="p-price" data-hr="30,00 €" data-en="30.00 €">30,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>30,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>30.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>30,00 €<small>na 29. 12. 2026.</small></td>
           </tr>
         </table>
       </div>
@@ -1404,74 +1585,310 @@ footer::before {
       <div class="pricing-category">
         <div class="pricing-category-header">
           <div class="pricing-category-num">03</div>
-          <div class="pricing-category-title" data-hr="Grafički Dizajn i Priprema" data-en="Graphic Design and Pre-press">Grafički Dizajn i Priprema</div>
+          <div class="pricing-category-title" data-hr="Grafički Dizajn i Priprema za Tisak" data-en="Graphic Design and Pre-press">Grafički Dizajn i Priprema za Tisak</div>
+          
         </div>
-        <table class="pricing-table">
-          <tr><td data-hr="Vizualni identitet <small>Logotip + knjiga standarda</small>" data-en="Visual identity <small>Logo + brand guidelines</small>">Vizualni identitet <small>Logotip + knjiga standarda</small></td><td data-hr="od 250,00 €" data-en="from 250.00 €">od 250,00 €</td></tr>
-          <tr><td data-hr="Dizajn jelovnika i cjenika" data-en="Menu and price list design">Dizajn jelovnika i cjenika</td><td data-hr="40,00 € <small>/ str.</small>" data-en="40.00 € <small>/ pg</small>">40,00 € <small>/ str.</small></td></tr>
-          <tr><td data-hr="Dizajn letka, brošure ili plakata" data-en="Flyer, brochure, or poster design">Dizajn letka, brošure ili plakata</td><td data-hr="od 60,00 €" data-en="from 60.00 €">od 60,00 €</td></tr>
-          <tr><td data-hr="Dizajn ambalaže i naljepnica" data-en="Packaging and label design">Dizajn ambalaže i naljepnica</td><td data-hr="od 100,00 €" data-en="from 100.00 €">od 100,00 €</td></tr>
-          <tr><td data-hr="Dizajn vizitke, zahvalnice ili pozivnice" data-en="Business card, thank you note, or invitation design">Dizajn vizitke, zahvalnice ili pozivnice</td><td>30,00 €</td></tr>
-          <tr><td data-hr="Prijelom i grafička priprema publikacija" data-en="Layout and pre-press of publications">Prijelom i grafička priprema publikacija</td><td data-hr="25,00 € <small>/ str.</small>" data-en="25.00 € <small>/ pg</small>">25,00 € <small>/ str.</small></td></tr>
+        <table class="pricing-table has-anchor">
+          <thead><tr><th data-hr="Usluga" data-en="Service">Usluga</th><th data-hr="Cijena" data-en="Price">Cijena</th><th data-hr="Sidrena (bazna) cijena" data-en="Anchor (base) price">Sidrena (bazna) cijena</th></tr></thead>
+          <tr>
+            <td data-hr="Vizualni identitet (Logo + knjiga standarda) <small>Logotip, tipografija, boje i smjernice korištenja</small>" data-en="Visual identity (Logo + brand guidelines) <small>Logo, typography, colors and usage guidelines</small>">Vizualni identitet (Logo + knjiga standarda) <small>Logotip, tipografija, boje i smjernice korištenja</small></td>
+            <td class="p-price" data-hr="250,00 €" data-en="250.00 €">250,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>250,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>250.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>250,00 €<small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Dizajn jelovnika i cjenika <small>Priprema za tisak i digitalni pregled</small>" data-en="Menu and price list design <small>Print preparation and digital preview</small>">Dizajn jelovnika i cjenika <small>Priprema za tisak i digitalni pregled</small></td>
+            <td class="p-price" data-hr="40,00 € <span class='u'>/ str.</span>" data-en="40.00 € <span class='u'>/ pg</span>">40,00 € <span class='u'>/ str.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ str.</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>40.00 € <span class='u'>/ pg</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ str.</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Dizajn letka A5 (jednostrani / obostrani) <small>Digitalna priprema za tisak (bez tiska)</small>" data-en="A5 flyer design (single-sided / double-sided) <small>Digital print preparation (printing not included)</small>">Dizajn letka A5 (jednostrani / obostrani) <small>Digitalna priprema za tisak (bez tiska)</small></td>
+            <td class="p-price" data-hr="60,00 € / 85,00 €" data-en="60.00 € / 85.00 €">60,00 € / 85,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>60,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>60.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>60,00 €<small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Dizajn ambalaže i naljepnica <small>Za proizvode, boce, kutije i etikete</small>" data-en="Packaging and label design <small>For products, bottles, boxes and labels</small>">Dizajn ambalaže i naljepnica <small>Za proizvode, boce, kutije i etikete</small></td>
+            <td class="p-price" data-hr="100,00 €" data-en="100.00 €">100,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>100,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>100.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>100,00 €<small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Dizajn vizitke, zahvalnice ili pozivnice <small>Jednostrano ili obostrano (digitalni PDF za tisak)</small>" data-en="Business card, thank-you card or invitation design <small>Single or double-sided (digital PDF for print)</small>">Dizajn vizitke, zahvalnice ili pozivnice <small>Jednostrano ili obostrano (digitalni PDF za tisak)</small></td>
+            <td class="p-price" data-hr="45,00 €" data-en="45.00 €">45,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>30,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>30.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>30,00 €<small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Prijelom i grafička priprema publikacija <small>Knjige: 8,00 € / str. · ostalo: časopisi, bilteni, izvješća</small>" data-en="Layout and pre-press of publications <small>Books: 8.00 € / pg · other: magazines, newsletters, reports</small>">Prijelom i grafička priprema publikacija <small>Knjige: 8,00 € / str. · ostalo: časopisi, bilteni, izvješća</small></td>
+            <td class="p-price" data-hr="12,00 € <span class='u'>/ str.</span>" data-en="12.00 € <span class='u'>/ pg</span>">12,00 € <span class='u'>/ str.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>25,00 € <span class='u'>/ str.</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>25.00 € <span class='u'>/ pg</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>25,00 € <span class='u'>/ str.</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Akcijski katalog / brošura (do 8 str.) <span class='p-new'>NOVO</span> <small>Prijelom (+ klikabilni web PDF / flipbook: 30,00 €)</small>" data-en="Promotional catalog / brochure (up to 8 pp.) <span class='p-new'>NEW</span> <small>Layout (+ clickable web PDF / flipbook: 30.00 €)</small>">Akcijski katalog / brošura (do 8 str.) <span class='p-new'>NOVO</span> <small>Prijelom (+ klikabilni web PDF / flipbook: 30,00 €)</small></td>
+            <td class="p-price" data-hr="130,00 €" data-en="130.00 €">130,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>130,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>130.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>130,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Vizualni koncept izloga <span class='p-new'>NOVO</span> <small>Prijedlog naljepnica, postera, cjenika + mockupi</small>" data-en="Shop window visual concept <span class='p-new'>NEW</span> <small>Proposal for stickers, posters, price list + mockups</small>">Vizualni koncept izloga <span class='p-new'>NOVO</span> <small>Prijedlog naljepnica, postera, cjenika + mockupi</small></td>
+            <td class="p-price" data-hr="90,00 €" data-en="90.00 €">90,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>90,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>90.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>90,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Dodatna satnica (dizajn / obrada / izmjene) <span class='p-new'>NOVO</span> <small>Grafički zahvati izvan osnovnog paketa</small>" data-en="Additional hourly rate (design / processing / changes) <span class='p-new'>NEW</span> <small>Graphic work outside the basic package</small>">Dodatna satnica (dizajn / obrada / izmjene) <span class='p-new'>NOVO</span> <small>Grafički zahvati izvan osnovnog paketa</small></td>
+            <td class="p-price" data-hr="35,00 € <span class='u'>/ sat</span>" data-en="35.00 € <span class='u'>/ hr</span>">35,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>35,00 € <span class='u'>/ sat</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>35.00 € <span class='u'>/ hr</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>35,00 € <span class='u'>/ sat</span><small>na 29. 12. 2026.</small></td>
+          </tr>
         </table>
       </div>
 
-      <div class="pricing-category">
+      <div class="pricing-category p-hl">
         <div class="pricing-category-header">
           <div class="pricing-category-num">04</div>
-          <div class="pricing-category-title" data-hr="Marketing, PR i Komunikacije" data-en="Marketing, PR and Communications">Marketing, PR i Komunikacije</div>
+          <div class="pricing-category-title" data-hr="Paketi „Ključ u ruke” (Dizajn + Tisak)" data-en="“Turnkey” Packages (Design + Print)">Paketi „Ključ u ruke” (Dizajn + Tisak)</div>
+          <span class="p-badge" data-hr="NOVE USLUGE" data-en="NEW SERVICES">NOVE USLUGE</span>
         </div>
-        <table class="pricing-table">
-          <tr><td data-hr="Vođenje društvenih mreža (FB, IG) <small>mjesečni paket</small>" data-en="Social media management (FB, IG) <small>monthly package</small>">Vođenje društvenih mreža (FB, IG) <small>mjesečni paket</small></td><td data-hr="od 300,00 €" data-en="from 300.00 €">od 300,00 €</td></tr>
-          <tr><td data-hr="Izrada i provedba digitalne promotivne kampanje" data-en="Creation and execution of digital promo campaigns">Izrada i provedba digitalne promotivne kampanje</td><td data-hr="od 500,00 €" data-en="from 500.00 €">od 500,00 €</td></tr>
-          <tr><td data-hr="PR savjetovanje i komunikacijska strategija" data-en="PR consulting and communication strategy">PR savjetovanje i komunikacijska strategija</td><td data-hr="60,00 € <small>/ sat</small>" data-en="60.00 € <small>/ hr</small>">60,00 € <small>/ sat</small></td></tr>
-          <tr><td data-hr="Pisanje autorskih tekstova i promo-članaka" data-en="Writing original texts and promo articles">Pisanje autorskih tekstova i promo-članaka</td><td data-hr="40,00 € <small>/ tekst</small>" data-en="40.00 € <small>/ text</small>">40,00 € <small>/ tekst</small></td></tr>
-          <tr><td data-hr="Uređivanje biltena i informativnih listova" data-en="Editing newsletters and info sheets">Uređivanje biltena i informativnih listova</td><td data-hr="60,00 € <small>/ sat</small>" data-en="60.00 € <small>/ hr</small>">60,00 € <small>/ sat</small></td></tr>
+        <table class="pricing-table has-anchor">
+          <thead><tr><th data-hr="Usluga" data-en="Service">Usluga</th><th data-hr="Cijena" data-en="Price">Cijena</th><th data-hr="Sidrena (bazna) cijena" data-en="Anchor (base) price">Sidrena (bazna) cijena</th></tr></thead>
+          <tr>
+            <td data-hr="Letak + tisak (500 kom. A5 obostrano) <small>Dizajn, priprema i tisak na standardnom papiru</small>" data-en="Flyer + print (500 pcs, A5 double-sided) <small>Design, preparation and printing on standard paper</small>">Letak + tisak (500 kom. A5 obostrano) <small>Dizajn, priprema i tisak na standardnom papiru</small></td>
+            <td class="p-price" data-hr="120,00 €" data-en="120.00 €">120,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>120,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>120.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>120,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Vizitke + tisak (250 kom. obostrano) <small>Dizajn po mjeri + kvalitetan obostrani tisak</small>" data-en="Business cards + print (250 pcs, double-sided) <small>Custom design + quality double-sided printing</small>">Vizitke + tisak (250 kom. obostrano) <small>Dizajn po mjeri + kvalitetan obostrani tisak</small></td>
+            <td class="p-price" data-hr="60,00 €" data-en="60.00 €">60,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>60,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>60.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>60,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Paket za novootvoreni lokal / tvrtku <small>Logo + vizitke (250) + letak za otvorenje + cjenik (2 str.) + fotkanje</small>" data-en="Package for a newly opened venue / company <small>Logo + business cards (250) + opening flyer + price list (2 pp.) + photoshoot</small>">Paket za novootvoreni lokal / tvrtku <small>Logo + vizitke (250) + letak za otvorenje + cjenik (2 str.) + fotkanje</small></td>
+            <td class="p-price" data-hr="390,00 €" data-en="390.00 €">390,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>390,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>390.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>390,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Individualni tisak ostalih materijala <small>Katalozi, brošure, plakati, kuponi, poklon bonovi</small>" data-en="Custom printing of other materials <small>Catalogs, brochures, posters, coupons, gift vouchers</small>">Individualni tisak ostalih materijala <small>Katalozi, brošure, plakati, kuponi, poklon bonovi</small></td>
+            <td class="p-price" data-hr="Po ponudi" data-en="By quote">Po ponudi</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>Po ponudi<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>By quote<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>Po ponudi<small>na 29. 12. 2026.</small></td>
+          </tr>
         </table>
       </div>
 
-      <div class="pricing-category">
+      <div class="pricing-category p-hl">
         <div class="pricing-category-header">
           <div class="pricing-category-num">05</div>
-          <div class="pricing-category-title" data-hr="Jezične Usluge i Prijevodi" data-en="Language Services and Translations">Jezične Usluge i Prijevodi</div>
+          <div class="pricing-category-title" data-hr="Oglašavanje u Gradskom mjesečniku" data-en="Advertising in the City Monthly">Oglašavanje u Gradskom mjesečniku</div>
+          <div class="p-sub" data-hr="1.000 kom. besplatno po VG + digitalno izdanje" data-en="1,000 copies free across Velika Gorica + digital edition">1.000 kom. besplatno po VG + digitalno izdanje</div>
+          <span class="p-badge" data-hr="NOVO · 1. BROJ" data-en="NEW · ISSUE 1">NOVO · 1. BROJ</span>
         </div>
-        <table class="pricing-table">
-          <tr><td data-hr="Prijevod za ugostiteljstvo <small>jelovnici, brošure, web sadržaj</small>" data-en="Translation for hospitality <small>menus, brochures, web content</small>">Prijevod za ugostiteljstvo <small>jelovnici, brošure, web sadržaj</small></td><td data-hr="15,00 € <small>/ str.</small>" data-en="15.00 € <small>/ pg</small>">15,00 € <small>/ str.</small></td></tr>
-          <tr><td data-hr="Lektura i jezična korekcija <small>kartica 1.500 znakova</small>" data-en="Proofreading and language correction <small>page of 1,500 characters</small>">Lektura i jezična korekcija <small>kartica 1.500 znakova</small></td><td>5,00 €</td></tr>
-          <tr><td data-hr="Prijevod marketinških kampanja" data-en="Translation of marketing campaigns">Prijevod marketinških kampanja</td><td data-hr="Na upit" data-en="On request">Na upit</td></tr>
+        <table class="pricing-table has-anchor">
+          <thead><tr><th data-hr="Usluga" data-en="Service">Usluga</th><th data-hr="Cijena" data-en="Price">Cijena</th><th data-hr="Sidrena (bazna) cijena" data-en="Anchor (base) price">Sidrena (bazna) cijena</th></tr></thead>
+          <tr>
+            <td data-hr="Oglas 1/8 stranice <small>Za tvrtke, salone i lokalne preporuke</small>" data-en="1/8 page ad <small>For companies, salons and local recommendations</small>">Oglas 1/8 stranice <small>Za tvrtke, salone i lokalne preporuke</small></td>
+            <td class="p-price" data-hr="45,00 €" data-en="45.00 €">45,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>45,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>45.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>45,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Oglas 1/4 stranice <small>Istaknuti oglas + osnovna prilagodba</small>" data-en="1/4 page ad <small>Featured ad + basic adaptation</small>">Oglas 1/4 stranice <small>Istaknuti oglas + osnovna prilagodba</small></td>
+            <td class="p-price" data-hr="95,00 €" data-en="95.00 €">95,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>95,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>95.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>95,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Oglas 1/2 stranice <small>Snažna vidljivost + digitalni link u PDF/web izdanju</small>" data-en="1/2 page ad <small>Strong visibility + digital link in PDF/web edition</small>">Oglas 1/2 stranice <small>Snažna vidljivost + digitalni link u PDF/web izdanju</small></td>
+            <td class="p-price" data-hr="160,00 €" data-en="160.00 €">160,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>160,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>160.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>160,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Cijela stranica (1/1) <small>Premium pozicija unutar lista + web izdanje</small>" data-en="Full page (1/1) <small>Premium position inside the paper + web edition</small>">Cijela stranica (1/1) <small>Premium pozicija unutar lista + web izdanje</small></td>
+            <td class="p-price" data-hr="280,00 €" data-en="280.00 €">280,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>280,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>280.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>280,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Vanjska zadnja korica (4. korica) <small>Ekskluzivna pozicija za glavnog sponzora broja</small>" data-en="Outer back cover (4th cover) <small>Exclusive position for the issue's main sponsor</small>">Vanjska zadnja korica (4. korica) <small>Ekskluzivna pozicija za glavnog sponzora broja</small></td>
+            <td class="p-price" data-hr="390,00 €" data-en="390.00 €">390,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>390,00 €<small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>390.00 €<small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>390,00 €<small>na 29. 12. 2026.</small></td>
+          </tr>
         </table>
       </div>
 
       <div class="pricing-category">
         <div class="pricing-category-header">
           <div class="pricing-category-num">06</div>
-          <div class="pricing-category-title" data-hr="Savjetovanje i Administracija" data-en="Consulting and Administration">Savjetovanje i Administracija</div>
+          <div class="pricing-category-title" data-hr="Marketing, PR i Istraživanje tržišta" data-en="Marketing, PR and Market Research">Marketing, PR i Istraživanje tržišta</div>
+          
         </div>
-        <table class="pricing-table">
-          <tr><td data-hr="Strateško vizualno savjetovanje (Visual Audit)" data-en="Strategic visual consulting (Visual Audit)">Strateško vizualno savjetovanje (Visual Audit)</td><td data-hr="60,00 € <small>/ sat</small>" data-en="60.00 € <small>/ hr</small>">60,00 € <small>/ sat</small></td></tr>
-          <tr><td data-hr="Tehnička priprema dokumentacije" data-en="Technical preparation of documentation">Tehnička priprema dokumentacije</td><td data-hr="30,00 € <small>/ sat</small>" data-en="30.00 € <small>/ hr</small>">30,00 € <small>/ sat</small></td></tr>
-          <tr><td data-hr="Digitalno arhiviranje i organizacija" data-en="Digital archiving and organization">Digitalno arhiviranje i organizacija</td><td data-hr="40,00 € <small>/ sat</small>" data-en="40.00 € <small>/ hr</small>">40,00 € <small>/ sat</small></td></tr>
-          <tr><td data-hr="Usluge virtualnog asistenta" data-en="Virtual assistant services">Usluge virtualnog asistenta</td><td data-hr="40,00 € <small>/ sat</small>" data-en="40.00 € <small>/ hr</small>">40,00 € <small>/ sat</small></td></tr>
-          <tr><td data-hr="Organizacija evenata i manifestacija" data-en="Organization of events and manifestations">Organizacija evenata i manifestacija</td><td data-hr="od 600,00 € <small>/ proj.</small>" data-en="from 600.00 € <small>/ proj.</small>">od 600,00 € <small>/ proj.</small></td></tr>
+        <table class="pricing-table has-anchor">
+          <thead><tr><th data-hr="Usluga" data-en="Service">Usluga</th><th data-hr="Cijena" data-en="Price">Cijena</th><th data-hr="Sidrena (bazna) cijena" data-en="Anchor (base) price">Sidrena (bazna) cijena</th></tr></thead>
+          <tr>
+            <td data-hr="Vođenje društvenih mreža (FB, IG — 10 objava) <small>Mjesečni paket — sadržaj, objave i vizuali</small>" data-en="Social media management (FB, IG — 10 posts) <small>Monthly package — content, posts and visuals</small>">Vođenje društvenih mreža (FB, IG — 10 objava) <small>Mjesečni paket — sadržaj, objave i vizuali</small></td>
+            <td class="p-price" data-hr="350,00 € <span class='u'>/ mj.</span>" data-en="350.00 € <span class='u'>/ mo</span>">350,00 € <span class='u'>/ mj.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>300,00 € <span class='u'>/ mj.</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>300.00 € <span class='u'>/ mo</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>300,00 € <span class='u'>/ mj.</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Izrada i provedba digitalne promotivne kampanje <small>Strategija, postavljanje i praćenje kampanje</small>" data-en="Creation and execution of digital promo campaigns <small>Strategy, setup and campaign monitoring</small>">Izrada i provedba digitalne promotivne kampanje <small>Strategija, postavljanje i praćenje kampanje</small></td>
+            <td class="p-price" data-hr="500,00 €" data-en="500.00 €">500,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>500,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>500.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>500,00 €<small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="PR savjetovanje i komunikacijska strategija <small>Pozicioniranje i plan komunikacije</small>" data-en="PR consulting and communication strategy <small>Positioning and communication plan</small>">PR savjetovanje i komunikacijska strategija <small>Pozicioniranje i plan komunikacije</small></td>
+            <td class="p-price" data-hr="60,00 € <span class='u'>/ sat</span>" data-en="60.00 € <span class='u'>/ hr</span>">60,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>60,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>60.00 € <span class='u'>/ hr</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>60,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Pisanje autorskih tekstova i promo-članaka <small>Copywriting za web, medije i kataloge</small>" data-en="Writing original texts and promo articles <small>Copywriting for web, media and catalogs</small>">Pisanje autorskih tekstova i promo-članaka <small>Copywriting za web, medije i kataloge</small></td>
+            <td class="p-price" data-hr="40,00 € <span class='u'>/ tekst</span>" data-en="40.00 € <span class='u'>/ text</span>">40,00 € <span class='u'>/ tekst</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ tekst</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>40.00 € <span class='u'>/ text</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ tekst</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Uređivanje biltena i informativnih listova <small>Urednički rad, struktura i obrada sadržaja</small>" data-en="Editing newsletters and info sheets <small>Editorial work, structure and content processing</small>">Uređivanje biltena i informativnih listova <small>Urednički rad, struktura i obrada sadržaja</small></td>
+            <td class="p-price" data-hr="60,00 € <span class='u'>/ sat</span>" data-en="60.00 € <span class='u'>/ hr</span>">60,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>60,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>60.00 € <span class='u'>/ hr</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>60,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Istraživanje tržišta i javnog mnijenja <span class='p-new'>NOVO</span> <small>Izrada i analiza online ankete / mini-istraživanja kupaca</small>" data-en="Market and public opinion research <span class='p-new'>NEW</span> <small>Creation and analysis of an online survey / mini customer research</small>">Istraživanje tržišta i javnog mnijenja <span class='p-new'>NOVO</span> <small>Izrada i analiza online ankete / mini-istraživanja kupaca</small></td>
+            <td class="p-price" data-hr="120,00 € <span class='u'>/ proj.</span>" data-en="120.00 € <span class='u'>/ proj.</span>">120,00 € <span class='u'>/ proj.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>120,00 € <span class='u'>/ proj.</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>120.00 € <span class='u'>/ proj.</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>120,00 € <span class='u'>/ proj.</span><small>na 29. 12. 2026.</small></td>
+          </tr>
         </table>
       </div>
 
       <div class="pricing-category">
         <div class="pricing-category-header">
           <div class="pricing-category-num">07</div>
-          <div class="pricing-category-title" data-hr="Izdavaštvo i Internet Trgovina" data-en="Publishing and E-commerce">Izdavaštvo i Internet Trgovina</div>
+          <div class="pricing-category-title" data-hr="Jezične Usluge i Prijevodi" data-en="Language Services and Translations">Jezične Usluge i Prijevodi</div>
+          
         </div>
-        <table class="pricing-table">
-          <tr><td data-hr="Digitalni vodiči, predlošci i e-knjige (PDF)" data-en="Digital guides, templates, and e-books (PDF)">Digitalni vodiči, predlošci i e-knjige (PDF)</td><td>9,00 – 35,00 €</td></tr>
-          <tr><td data-hr="Dizajn personaliziranih artikala <small>majice i promo predmeti</small>" data-en="Design of personalized items <small>t-shirts and promo items</small>">Dizajn personaliziranih artikala <small>majice i promo predmeti</small></td><td>25,00 – 35,00 €</td></tr>
-          <tr><td data-hr="Unikatne uokvirene slike i radovi" data-en="Unique framed paintings and artworks">Unikatne uokvirene slike i radovi</td><td data-hr="Na upit" data-en="On request">Na upit</td></tr>
+        <table class="pricing-table has-anchor">
+          <thead><tr><th data-hr="Usluga" data-en="Service">Usluga</th><th data-hr="Cijena" data-en="Price">Cijena</th><th data-hr="Sidrena (bazna) cijena" data-en="Anchor (base) price">Sidrena (bazna) cijena</th></tr></thead>
+          <tr>
+            <td data-hr="Prijevod za ugostiteljstvo (EN / DE) <small>Jelovnici, brošure, web sadržaj</small>" data-en="Translation for hospitality (EN / DE) <small>Menus, brochures, web content</small>">Prijevod za ugostiteljstvo (EN / DE) <small>Jelovnici, brošure, web sadržaj</small></td>
+            <td class="p-price" data-hr="14 € (EN) / 20 € (DE)<small>po kartici</small>" data-en="14 € (EN) / 20 € (DE)<small>per page</small>">14 € (EN) / 20 € (DE)<small>po kartici</small></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>15,00 € <span class='u'>/ str.</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>15.00 € <span class='u'>/ pg</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>15,00 € <span class='u'>/ str.</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Lektura i jezična korekcija (HR) <small>Autorska kartica do 1.500 znakova</small>" data-en="Proofreading and language correction (HR) <small>Author's page up to 1,500 characters</small>">Lektura i jezična korekcija (HR) <small>Autorska kartica do 1.500 znakova</small></td>
+            <td class="p-price" data-hr="2,20 € <span class='u'>/ kartica</span>" data-en="2.20 € <span class='u'>/ page</span>">2,20 € <span class='u'>/ kartica</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>5,00 € <span class='u'>/ kartica</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>5.00 € <span class='u'>/ page</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>5,00 € <span class='u'>/ kartica</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Prijevod marketinških kampanja <small>Prilagodba slogana i promo materijala</small>" data-en="Translation of marketing campaigns <small>Adaptation of slogans and promo materials</small>">Prijevod marketinških kampanja <small>Prilagodba slogana i promo materijala</small></td>
+            <td class="p-price" data-hr="Na upit" data-en="On request">Na upit</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>Na upit<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>On request<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>Na upit<small>na 10. 9. 2026.</small></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="pricing-category">
+        <div class="pricing-category-header">
+          <div class="pricing-category-num">08</div>
+          <div class="pricing-category-title" data-hr="Savjetovanje, IT, Administracija i Interijeri" data-en="Consulting, IT, Administration and Interiors">Savjetovanje, IT, Administracija i Interijeri</div>
+          
+        </div>
+        <table class="pricing-table has-anchor">
+          <thead><tr><th data-hr="Usluga" data-en="Service">Usluga</th><th data-hr="Cijena" data-en="Price">Cijena</th><th data-hr="Sidrena (bazna) cijena" data-en="Anchor (base) price">Sidrena (bazna) cijena</th></tr></thead>
+          <tr>
+            <td data-hr="Strateško vizualno savjetovanje (Visual Audit) <small>Pregled identiteta, weba i društvenih mreža</small>" data-en="Strategic visual consulting (Visual Audit) <small>Review of identity, web and social media</small>">Strateško vizualno savjetovanje (Visual Audit) <small>Pregled identiteta, weba i društvenih mreža</small></td>
+            <td class="p-price" data-hr="60,00 € <span class='u'>/ sat</span>" data-en="60.00 € <span class='u'>/ hr</span>">60,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>60,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>60.00 € <span class='u'>/ hr</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>60,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Tehnička priprema dokumentacije <small>Uređivanje prezentacija, ponuda i obrazaca</small>" data-en="Technical preparation of documentation <small>Editing presentations, offers and forms</small>">Tehnička priprema dokumentacije <small>Uređivanje prezentacija, ponuda i obrazaca</small></td>
+            <td class="p-price" data-hr="30,00 € <span class='u'>/ sat</span>" data-en="30.00 € <span class='u'>/ hr</span>">30,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>30,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>30.00 € <span class='u'>/ hr</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>30,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Digitalno arhiviranje i organizacija <small>Sređivanje fajlova, baza fotografija i dokumenata</small>" data-en="Digital archiving and organization <small>Organizing files, photo databases and documents</small>">Digitalno arhiviranje i organizacija <small>Sređivanje fajlova, baza fotografija i dokumenata</small></td>
+            <td class="p-price" data-hr="40,00 € <span class='u'>/ sat</span>" data-en="40.00 € <span class='u'>/ hr</span>">40,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>40.00 € <span class='u'>/ hr</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Usluge virtualnog asistenta <small>Administrativna i operativna podrška</small>" data-en="Virtual assistant services <small>Administrative and operational support</small>">Usluge virtualnog asistenta <small>Administrativna i operativna podrška</small></td>
+            <td class="p-price" data-hr="40,00 € <span class='u'>/ sat</span>" data-en="40.00 € <span class='u'>/ hr</span>">40,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>40.00 € <span class='u'>/ hr</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>40,00 € <span class='u'>/ sat</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Organizacija evenata i manifestacija <small>Koordinacija promocija, otvorenja i događanja</small>" data-en="Organization of events and manifestations <small>Coordination of promotions, openings and events</small>">Organizacija evenata i manifestacija <small>Koordinacija promocija, otvorenja i događanja</small></td>
+            <td class="p-price" data-hr="600,00 € <span class='u'>/ proj.</span>" data-en="600.00 € <span class='u'>/ proj.</span>">600,00 € <span class='u'>/ proj.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>600,00 € <span class='u'>/ proj.</span><small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>600.00 € <span class='u'>/ proj.</span><small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>600,00 € <span class='u'>/ proj.</span><small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Računalne i srodne djelatnosti <span class='p-new'>NOVO</span> <small>Osnovna IT podrška, postavljanje e-pošte/domene, optimizacija</small>" data-en="Computer and related activities <span class='p-new'>NEW</span> <small>Basic IT support, email/domain setup, optimization</small>">Računalne i srodne djelatnosti <span class='p-new'>NOVO</span> <small>Osnovna IT podrška, postavljanje e-pošte/domene, optimizacija</small></td>
+            <td class="p-price" data-hr="35,00 € <span class='u'>/ sat</span>" data-en="35.00 € <span class='u'>/ hr</span>">35,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>35,00 € <span class='u'>/ sat</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>35.00 € <span class='u'>/ hr</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>35,00 € <span class='u'>/ sat</span><small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Administrativne djelatnosti <span class='p-new'>NOVO</span> <small>Unos podataka, izrada tablica, ponuda i dopisa</small>" data-en="Administrative activities <span class='p-new'>NEW</span> <small>Data entry, creating spreadsheets, offers and letters</small>">Administrativne djelatnosti <span class='p-new'>NOVO</span> <small>Unos podataka, izrada tablica, ponuda i dopisa</small></td>
+            <td class="p-price" data-hr="25,00 € <span class='u'>/ sat</span>" data-en="25.00 € <span class='u'>/ hr</span>">25,00 € <span class='u'>/ sat</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>25,00 € <span class='u'>/ sat</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>25.00 € <span class='u'>/ hr</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>25,00 € <span class='u'>/ sat</span><small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Dizajn interijera (vizualni koncept) <span class='p-new'>NOVO</span> <small>Raspored, boje i mockupi lokala, ureda ili stana</small>" data-en="Interior design (visual concept) <span class='p-new'>NEW</span> <small>Layout, colors and mockups of a venue, office or apartment</small>">Dizajn interijera (vizualni koncept) <span class='p-new'>NOVO</span> <small>Raspored, boje i mockupi lokala, ureda ili stana</small></td>
+            <td class="p-price" data-hr="150,00 € <span class='u'>/ prost.</span>" data-en="150.00 € <span class='u'>/ space</span>">150,00 € <span class='u'>/ prost.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>150,00 € <span class='u'>/ prost.</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>150.00 € <span class='u'>/ space</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>150,00 € <span class='u'>/ prost.</span><small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Organiziranje seminara, tečajeva i tribina <span class='p-new'>NOVO</span> <small>Tehnička i operativna koordinacija događanja (do 4 h)</small>" data-en="Organizing seminars, courses and panel discussions <span class='p-new'>NEW</span> <small>Technical and operational event coordination (up to 4 h)</small>">Organiziranje seminara, tečajeva i tribina <span class='p-new'>NOVO</span> <small>Tehnička i operativna koordinacija događanja (do 4 h)</small></td>
+            <td class="p-price" data-hr="250,00 € <span class='u'>/ dog.</span>" data-en="250.00 € <span class='u'>/ event</span>">250,00 € <span class='u'>/ dog.</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>250,00 € <span class='u'>/ dog.</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>250.00 € <span class='u'>/ event</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>250,00 € <span class='u'>/ dog.</span><small>na 29. 12. 2026.</small></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="pricing-category p-hl">
+        <div class="pricing-category-header">
+          <div class="pricing-category-num">09</div>
+          <div class="pricing-category-title" data-hr="Izdavaštvo, Distribucija, Pakiranje i Dostava" data-en="Publishing, Distribution, Packaging and Delivery">Izdavaštvo, Distribucija, Pakiranje i Dostava</div>
+          <span class="p-badge" data-hr="DIJELOM NOVO" data-en="PARTLY NEW">DIJELOM NOVO</span>
+        </div>
+        <table class="pricing-table has-anchor">
+          <thead><tr><th data-hr="Usluga" data-en="Service">Usluga</th><th data-hr="Cijena" data-en="Price">Cijena</th><th data-hr="Sidrena (bazna) cijena" data-en="Anchor (base) price">Sidrena (bazna) cijena</th></tr></thead>
+          <tr>
+            <td data-hr="Digitalni vodiči, predlošci i e-knjige (PDF) <small>Gotovi i prilagođeni digitalni proizvodi</small>" data-en="Digital guides, templates, and e-books (PDF) <small>Ready-made and customized digital products</small>">Digitalni vodiči, predlošci i e-knjige (PDF) <small>Gotovi i prilagođeni digitalni proizvodi</small></td>
+            <td class="p-price" data-hr="9,00 – 35,00 €" data-en="9.00 – 35.00 €">9,00 – 35,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>9,00 – 35,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>9.00 – 35.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>9,00 – 35,00 €<small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Dizajn personaliziranih artikala <small>Majice, šalice i promo predmeti</small>" data-en="Design of personalized items <small>T-shirts, mugs and promo items</small>">Dizajn personaliziranih artikala <small>Majice, šalice i promo predmeti</small></td>
+            <td class="p-price" data-hr="25,00 – 35,00 €" data-en="25.00 – 35.00 €">25,00 – 35,00 €</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>25,00 – 35,00 €<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>25.00 – 35.00 €<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>25,00 – 35,00 €<small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Unikatne uokvirene slike i radovi <small>Autorske fotografije za interijere i poklone</small>" data-en="Unique framed pictures and artworks <small>Original photographs for interiors and gifts</small>">Unikatne uokvirene slike i radovi <small>Autorske fotografije za interijere i poklone</small></td>
+            <td class="p-price" data-hr="Na upit" data-en="On request">Na upit</td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>Na upit<small>na 10. 9. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>On request<small>on 10 Sep 2026</small>"><span class='p-lbl'>sidrena cijena: </span>Na upit<small>na 10. 9. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Distribucija tiska (Velika Gorica) <span class='p-new'>NOVO</span> <small>Lokalna podjela letaka i tiskovina (1.000 kom.)</small>" data-en="Print distribution (Velika Gorica) <span class='p-new'>NEW</span> <small>Local distribution of flyers and printed matter (1,000 pcs)</small>">Distribucija tiska (Velika Gorica) <span class='p-new'>NOVO</span> <small>Lokalna podjela letaka i tiskovina (1.000 kom.)</small></td>
+            <td class="p-price" data-hr="70,00 € <span class='u'>/ tura</span>" data-en="70.00 € <span class='u'>/ round</span>">70,00 € <span class='u'>/ tura</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>70,00 € <span class='u'>/ tura</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>70.00 € <span class='u'>/ round</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>70,00 € <span class='u'>/ tura</span><small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Djelatnost pakiranja <span class='p-new'>NOVO</span> <small>Pakiranje i priprema promo-paketa i poklon setova</small>" data-en="Packaging activity <span class='p-new'>NEW</span> <small>Packing and preparation of promo packages and gift sets</small>">Djelatnost pakiranja <span class='p-new'>NOVO</span> <small>Pakiranje i priprema promo-paketa i poklon setova</small></td>
+            <td class="p-price" data-hr="2,50 € <span class='u'>/ paket</span>" data-en="2.50 € <span class='u'>/ package</span>">2,50 € <span class='u'>/ paket</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>2,50 € <span class='u'>/ paket</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>2.50 € <span class='u'>/ package</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>2,50 € <span class='u'>/ paket</span><small>na 29. 12. 2026.</small></td>
+          </tr>
+          <tr>
+            <td data-hr="Kurirske / zamjenske poštanske usluge <span class='p-new'>NOVO</span> <small>Lokalna dostava tiskanih materijala i paketa (VG i okolica)</small>" data-en="Courier / substitute postal services <span class='p-new'>NEW</span> <small>Local delivery of printed materials and packages (VG and surroundings)</small>">Kurirske / zamjenske poštanske usluge <span class='p-new'>NOVO</span> <small>Lokalna dostava tiskanih materijala i paketa (VG i okolica)</small></td>
+            <td class="p-price" data-hr="8,00 € <span class='u'>/ dostava</span>" data-en="8.00 € <span class='u'>/ delivery</span>">8,00 € <span class='u'>/ dostava</span></td>
+            <td class="p-anchor" data-hr="<span class='p-lbl'>sidrena cijena: </span>8,00 € <span class='u'>/ dostava</span><small>na 29. 12. 2026.</small>" data-en="<span class='p-lbl'>anchor price: </span>8.00 € <span class='u'>/ delivery</span><small>on 29 Dec 2026</small>"><span class='p-lbl'>sidrena cijena: </span>8,00 € <span class='u'>/ dostava</span><small>na 29. 12. 2026.</small></td>
+          </tr>
         </table>
       </div>
 
     </div>
 
+    <div class="pricing-terms reveal">
+      <div class="pricing-term">
+        <h5 data-hr="Uvjeti plaćanja" data-en="Payment terms">Uvjeti plaćanja</h5>
+        <p data-hr="Manji projekti, oglasi i tisak: <strong>100 % unaprijed</strong> po predračunu. Veći projekti: <strong>50 % avans</strong> pri početku rada, 50 % prije slanja u tiskaru / objave." data-en="Smaller projects, ads and print: <strong>100% upfront</strong> per pro-forma invoice. Larger projects: <strong>50% advance</strong> at the start of work, 50% before sending to the printer / publication.">Manji projekti, oglasi i tisak: <strong>100 % unaprijed</strong> po predračunu. Veći projekti: <strong>50 % avans</strong> pri početku rada, 50 % prije slanja u tiskaru / objave.</p>
+      </div>
+      <div class="pricing-term">
+        <h5 data-hr="Odobrenje prije tiska" data-en="Approval before printing">Odobrenje prije tiska</h5>
+        <p data-hr="Proizvodnja i tisak započinju tek nakon <strong>evidentirane uplate</strong> i <strong>pismenog odobrenja</strong> finalnog PDF prijedloga (tekst, cijene, kontakti)." data-en="Production and printing begin only after <strong>recorded payment</strong> and <strong>written approval</strong> of the final PDF proposal (text, prices, contacts).">Proizvodnja i tisak započinju tek nakon <strong>evidentirane uplate</strong> i <strong>pismenog odobrenja</strong> finalnog PDF prijedloga (tekst, cijene, kontakti).</p>
+      </div>
+      <div class="pricing-term">
+        <h5 data-hr="Ostale djelatnosti" data-en="Other activities">Ostale djelatnosti</h5>
+        <p data-hr="Catering, smještaj, skladištenje, nekretnine, trgovina i scenska djela naplaćuju se <strong>po posebnoj ponudi / na upit</strong>." data-en="Catering, accommodation, storage, real estate, trade and performing arts are charged <strong>by special offer / on request</strong>.">Catering, smještaj, skladištenje, nekretnine, trgovina i scenska djela naplaćuju se <strong>po posebnoj ponudi / na upit</strong>.</p>
+      </div>
+    </div>
+
     <div class="pricing-note reveal">
-      <strong data-hr="Napomena o tisku:" data-en="Print note:">Napomena o tisku:</strong> <span data-hr="Sve cijene odnose se na izradu digitalnog rješenja. Usluga tiska nije uključena u cijenu dizajna. Kao partner Print Centra Velika Gorica, nudimo kompletnu uslugu prema posebnim uvjetima." data-en="All prices refer to the creation of digital solutions. Printing services are not included in the design price. As a partner of Print Center Velika Gorica, we offer complete services under special conditions.">Sve cijene odnose se na izradu digitalnog rješenja. Usluga tiska nije uključena u cijenu dizajna. Kao partner Print Centra Velika Gorica, nudimo kompletnu uslugu prema posebnim uvjetima.</span>
+      <strong data-hr="Napomena o tisku:" data-en="Print note:">Napomena o tisku:</strong> <span data-hr="Cijene dizajna odnose se na izradu digitalnog rješenja i ne uključuju tisak, osim kod usluga i paketa u kojima je tisak izričito naveden (npr. paketi „Ključ u ruke”). Tisak ostalih materijala radi se po ponudi." data-en="Design prices refer to the creation of the digital solution and do not include printing, except for services and packages where printing is explicitly stated (e.g. the “Turnkey” packages). Printing of other materials is quoted individually.">Cijene dizajna odnose se na izradu digitalnog rješenja i ne uključuju tisak, osim kod usluga i paketa u kojima je tisak izričito naveden (npr. paketi „Ključ u ruke”). Tisak ostalih materijala radi se po ponudi.</span>
     </div>
   </section>
 
@@ -1493,7 +1910,7 @@ footer::before {
       </div>
 
       <div class="faq-item">
-        <button class="faq-question"><span data-hr="Koliko se čeka na izradu web stranice iz predblagdanske akcije?" data-en="How long is the wait for a website from the pre-holiday offer?">Koliko se čeka na izradu web stranice iz predblagdanske akcije?</span> <span class="faq-icon">+</span></button>
+        <button class="faq-question"><span data-hr="Koliko se čeka na izradu web stranice iz siječanjske akcije?" data-en="How long is the wait for a website from the January offer?">Koliko se čeka na izradu web stranice iz siječanjske akcije?</span> <span class="faq-icon">+</span></button>
         <div class="faq-answer">
           <div class="faq-answer-inner" data-hr="Zahvaljujući našem optimiziranom procesu, stranica je najčešće gotova i lansirana unutar 7 do 10 radnih dana, pod uvjetom da smo prethodno obavili fotografiranje i da imamo sve potrebne informacije s vaše strane." data-en="Thanks to our optimized process, the site is usually finished and launched within 7 to 10 working days, provided we have completed the photography and have all the necessary information from your side.">
             Zahvaljujući našem optimiziranom procesu, stranica je najčešće gotova i lansirana unutar 7 do 10 radnih dana, pod uvjetom da smo prethodno obavili fotografiranje i da imamo sve potrebne informacije s vaše strane.
@@ -1792,11 +2209,11 @@ footer::before {
           <div class="form-group">
             <label data-hr="Vrsta Usluge" data-en="Service Type">Vrsta Usluge</label>
             <select name="service">
-              <option data-hr="Web + vizualni koncept — predblagdanska akcija (290–390 €)" data-en="Website + visual concept &mdash; pre-holiday offer (€290–390)">Web + vizualni koncept — predblagdanska akcija (290–390 €)</option>
+              <option data-hr="Web + vizualni koncept — siječanjska akcija (290–390 €)" data-en="Website + visual concept &mdash; January offer (€290–390)">Web + vizualni koncept — siječanjska akcija (290–390 €)</option>
               <option data-hr="Fotografiranje (Razne foto usluge)" data-en="Photography (Various photo services)">Fotografiranje (Razne foto usluge)</option>
               <option data-hr="Fotografiranje" data-en="Photography">Fotografiranje</option>
               <option data-hr="Grafički Dizajn (Logo, Jelovnici...)" data-en="Graphic Design (Logo, Menus...)">Grafički Dizajn (Logo, Jelovnici...)</option>
-              <option data-hr="Izrada Web Stranice (od 800 €)" data-en="Website Creation (from 800 €)">Izrada Web Stranice (od 800 €)</option>
+              <option data-hr="Izrada Web Stranice (od 850 €)" data-en="Website Creation (from 850 €)">Izrada Web Stranice (od 850 €)</option>
               <option data-hr="Vizualne Komunikacije / Fotografiranje" data-en="Visual Communications / Photography">Vizualne Komunikacije / Fotografiranje</option>
               <option data-hr="Organizacija Evenata" data-en="Event Organization">Organizacija Evenata</option>
               <option data-hr="Ostalo / Opći upit" data-en="Other / General inquiry">Ostalo / Opći upit</option>
@@ -1870,8 +2287,25 @@ footer::before {
         </ul>
       </div>
     </div>
+    <div class="footer-legal reveal">
+      <div class="footer-legal-name">KEZIĆ VIZUALI j.d.o.o. za usluge i dizajn</div>
+      <div class="footer-legal-grid">
+        <div>
+          <p data-hr="Slavka Kolara 7, 10410 Velika Gorica, Hrvatska" data-en="Slavka Kolara 7, 10410 Velika Gorica, Croatia">Slavka Kolara 7, 10410 Velika Gorica, Hrvatska</p>
+          <p data-hr="OIB: 84209562230" data-en="Tax ID (OIB): 84209562230">OIB: 84209562230</p>
+          <p data-hr="Društvo je upisano u Sudski registar Trgovačkog suda u Zagrebu pod MBS: 081750660" data-en="The company is registered in the Court Register of the Commercial Court in Zagreb under MBS: 081750660">Društvo je upisano u Sudski registar Trgovačkog suda u Zagrebu pod MBS: 081750660</p>
+          <p data-hr="Temeljni kapital: 10,00 €, uplaćen u cijelosti" data-en="Share capital: €10.00, paid in full">Temeljni kapital: 10,00 €, uplaćen u cijelosti</p>
+          <p data-hr="Društvo nije u sustavu PDV-a, cijene su konačne." data-en="The company is not in the VAT system, prices are final.">Društvo nije u sustavu PDV-a, cijene su konačne.</p>
+        </div>
+        <div>
+          <p data-hr="Član uprave (direktor): Krunoslav Kezić" data-en="Management board member (director): Krunoslav Kezić">Član uprave (direktor): Krunoslav Kezić</p>
+          <p data-hr="Poslovni račun (IBAN): HR5023600001103336058, otvoren kod: Zagrebačka banka" data-en="Business account (IBAN): HR5023600001103336058, opened at: Zagrebačka banka">Poslovni račun (IBAN): HR5023600001103336058, otvoren kod: Zagrebačka banka</p>
+          <p><span data-hr="E-pošta:" data-en="E-mail:">E-pošta:</span> <a href="mailto:kezicvizuali@gmail.com">kezicvizuali@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
     <div class="footer-bottom reveal">
-      <p><span data-hr="&copy; 2026 Kezić Vizuali. Sva prava pridržana." data-en="&copy; 2026 Kezić Vizuali. All rights reserved.">&copy; 2026 Kezić Vizuali. Sva prava pridržana.</span> <span style="color: var(--text-faint); margin: 0 8px;">|</span> <span data-hr="Dizajn i razvoj:" data-en="Design and development:">Dizajn i razvoj:</span> <a href="https://www.facebook.com/kezicvizuali.vg" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.25s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='transparent'">Kezić Vizuali</a></p>
+      <p><span data-hr="&copy; 2026 KEZIĆ VIZUALI j.d.o.o. Sva prava pridržana." data-en="&copy; 2026 KEZIĆ VIZUALI j.d.o.o. All rights reserved.">&copy; 2026 KEZIĆ VIZUALI j.d.o.o. Sva prava pridržana.</span> <span style="color: var(--text-faint); margin: 0 8px;">|</span> <span data-hr="Dizajn i razvoj:" data-en="Design and development:">Dizajn i razvoj:</span> <a href="https://www.facebook.com/kezicvizuali.vg" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.25s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='transparent'">Kezić Vizuali</a></p>
       <a href="uvjeti.html" target="_blank" data-hr="Uvjeti korištenja i autorska prava" data-en="Terms of use and copyrights">Uvjeti korištenja i autorska prava</a>
     </div>
   </footer>
@@ -1959,7 +2393,7 @@ footer::before {
     navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
     window.addEventListener('scroll', () => { if (navLinks.classList.contains('open')) navLinks.classList.remove('open'); });
 
-    // ── PROMO TRAKA + ODBROJAVANJE DO 20. PROSINCA ──
+    // ── PROMO TRAKA + ODBROJAVANJE DO 24. SIJEČNJA 2027. ──
     (function () {
       const root = document.documentElement;
       const bar = document.getElementById('promo-bar');
